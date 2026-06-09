@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap');
+@import './styles/design-system.css';
+
+/* Custom Global Reset & Styles */
+html, body, #root {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input, button, select, textarea {
+  font: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* React Toastify custom styles */
+.Toastify__toast-theme--light {
+  --toastify-color-light: #ffffff;
+  --toastify-text-color-light: var(--text-primary);
+}
+
+.Toastify__toast--success {
+  border-left: 4px solid var(--success-color);
+}
+
+.Toastify__toast--error {
+  border-left: 4px solid var(--error-color);
+}
