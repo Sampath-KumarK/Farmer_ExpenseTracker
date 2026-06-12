@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
@@ -8,10 +8,18 @@ const Login = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
+  const location = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('error') === 'not-registered') {
+      toast.error('Email not registered. Please sign up first.');
+    }
+  }, [location]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,6 +82,26 @@ const Login = () => {
             {loading ? t('auth.checking_auth') : t('auth.login')}
           </button>
         </form>
+
+        <div className="or-divider">
+          <span>OR</span>
+        </div>
+
+        <button
+          type="button"
+          className="btn btn-google"
+          onClick={() => {
+            window.location.href = `${
+              import.meta.env.VITE_API_URL
+            }/auth/google`;
+          }}
+        >
+          <img
+            src="https://img.icons8.com/color/16/000000/google-logo.png"
+            alt="Google"
+          />
+          {t('auth.google_signin')}
+        </button>
 
         <div className="auth-footer">
           <p>

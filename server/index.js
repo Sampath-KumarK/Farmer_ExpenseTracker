@@ -1,9 +1,14 @@
 import express from 'express';
 import dotenv from 'dotenv';
+// Load env variables
+dotenv.config();
 import cors from 'cors';
 import morgan from 'morgan';
 import connectDB from './config/db.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import passport from 'passport';
+import session from 'express-session';
+import './config/passport.js';
 
 // Import Routes
 import authRoutes from './routes/auth.js';
@@ -15,15 +20,21 @@ import incomeRoutes from './routes/income.js';
 import reportRoutes from './routes/reports.js';
 import dashboardRoutes from './routes/dashboard.js';
 
-// Load env variables
-dotenv.config();
-
 // Connect to MongoDB
 connectDB();
 
 const app = express();
 
 // Middleware
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+  })
+);
+app.use(passport.initialize());
+app.use(passport.session());
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

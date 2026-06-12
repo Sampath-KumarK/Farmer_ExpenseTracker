@@ -34,6 +34,43 @@ export const AuthProvider = ({ children }) => {
     initializeAuth();
   }, []);
 
+  useEffect(() => {
+    const handleGoogleRedirect = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get('token');
+
+      if (token) {
+        try {
+          // 1. Set token for subsequent requests
+          axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+          // 2. Fetch user profile
+          const res = await axios.get('/auth/profile');
+
+          if (res.data.success) {
+            // 3. Combine token with user data and store
+            const userData = { ...res.data.data, token };
+            setUser(userData);
+            localStorage.setItem('agri_user', JSON.stringify(userData));
+
+            // 4. Clean URL and navigate
+            window.history.replaceState({}, document.title, '/');
+            // You might want to navigate to a specific page, e.g., '/dashboard'
+          }
+        } catch (error) {
+          console.error('Failed to handle Google redirect:', error);
+          // Clear any potentially bad token
+          localStorage.removeItem('agri_user');
+          delete axios.defaults.headers.common['Authorization'];
+        } finally {
+          setLoading(false);
+        }
+      }
+    };
+
+    handleGoogleRedirect();
+  }, []);
+
   // Login handler
   const login = async (email, password) => {
     try {

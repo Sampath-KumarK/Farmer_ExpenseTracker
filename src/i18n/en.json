@@ -33,7 +33,8 @@
     "send_reset_link": "Send Reset Link",
     "remember_me": "Remember Me",
     "back_to_login": "Back to Login",
-    "checking_auth": "Verifying account..."
+    "checking_auth": "Verifying account...",
+    "google_signin": "Sign in with Google"
   },
   "dashboard": {
     "title": "Farming Dashboard",
